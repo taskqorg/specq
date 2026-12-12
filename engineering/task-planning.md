@@ -28,6 +28,17 @@ An experiment task tests an idea and ends in a decision, whatever its type label
 
 Sources: [autoresearch](https://github.com/karpathy/autoresearch) (fixed budget, one metric, keep or discard), [long-running agent harnesses](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (verified state, never done without a test), [Kanban explicit policies](https://kanban.university/kanban-guide/), [ADR](https://adr.github.io/) (each decision has a status).
 
+## Consolidation tasks
+
+A consolidation task moves every copy of one decision in code onto its one owner ([principles](principles.md#rules)). It is the only route for removing existing copies: other tasks do not refactor copies outside their own change.
+
+- Each project keeps one decision registry file: per family, the decision id, the owner symbol, a detector command and a baseline count of copies. The registry is the list; the detector is the rule.
+- A check above baseline 1 prints one `CONSOLIDATE:` marker. The project files one consolidation task from it and does not file a second while one is open.
+- The task is done when the fix lands with its registry entry and detector at baseline 1, so the family cannot grow back without a failing check.
+- Ratchet rollout: the shared runner starts warning-only in every project. A project switches it to failing once its baseline is committed. Baselines only fall.
+- Discovery audit: every two weeks, a read-only audit of each project with commits in that window lists decisions built in more than one place. Its output is candidates, never a gate; a candidate enters the registry only through a consolidation task. It starts once the runner is warning-only everywhere.
+- Not built yet: the shared runner, the review packet and the audit task.
+
 ## Task intake
 
 Workers must not claim a task before its body is final.

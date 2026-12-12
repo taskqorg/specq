@@ -7,7 +7,7 @@ Reusable engineering rules. Projects link to the applicable rule and define thei
 - [Project contracts](contracts.md): contract shape, writing rules, size budget, overflow path and lint.
 - [Ponytail](ponytail.md): the smallest change that fully solves the task.
 - [Agent workflow](agent-workflow.md): ownership, decided rules, queue flow, work cycle, approval boundaries and completion.
-- [Task planning](task-planning.md): task preparation, experiment tasks, PM intake and runtime preference.
+- [Task planning](task-planning.md): task preparation, experiment tasks, consolidation tasks, PM intake and runtime preference.
 - [Review and learning](review.md): review of a frozen result and learning from friction.
 - [Rule delivery](rule-delivery.md): attempt context, injected core and agent integration.
 - [Use cases](use-cases.md): scenario structure, overlap and requirement coverage.
