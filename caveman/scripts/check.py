@@ -1,4 +1,4 @@
-"""Validate local Markdown links, unmodified upstream snapshots and the specq contract lint."""
+"""Validate local Markdown links, skill front matter, unmodified upstream snapshots and the specq contract lint."""
 import hashlib
 import json
 import pathlib
@@ -24,6 +24,11 @@ for path in files:
         target = (path.parent / link.split('#')[0]).resolve()
         if not target.is_relative_to(ROOT) or not target.exists():
             errors.append(f'{path.relative_to(ROOT)}: broken local link {link}')
+for skill in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+    head = re.match(r'---\n(.*?)\n---\n', skill.read_text(), re.S)
+    fields = dict(line.split(': ', 1) for line in head.group(1).splitlines() if ': ' in line) if head else {}
+    if fields.get('name') != skill.parent.name or not fields.get('description'):
+        errors.append(f'{skill.relative_to(ROOT)}: front matter needs name {skill.parent.name} and a description')
 manifest = json.loads((ROOT / 'caveman/vendor/caveman/source.json').read_text())
 for name, entry in manifest['files'].items():
     digest = hashlib.sha256((ROOT / 'caveman/vendor/caveman' / name).read_bytes()).hexdigest()

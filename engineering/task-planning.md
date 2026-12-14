@@ -5,13 +5,52 @@ How a task is shaped, filed and dispatched before and around the work. [Agent wo
 ## Prepare the task
 
 - For a substantial behavior change, walk the relevant [scenarios](use-cases.md) to uncover decisions missing from the request. Investigate facts in code and current state; bring only unresolved choices that change behavior, authority, cost or risk to the owner, as [decision questions](../caveman/rules/core.md#decision-questions).
-- Group independent choices in a short round; ask dependent questions after their prerequisites are settled. Reuse accepted answers. Resolve material choices before dependent implementation; routine changes need no interview or extra approval round.
+- Bring material choices to the owner as an [agreement round](#agreement-round-fplan); ask dependent choices in a later round, after their prerequisites are settled. Reuse accepted answers. Resolve material choices before dependent implementation; routine changes need no interview or extra approval round.
 - One worker delivers one coherent outcome, across the required layers, in one task and one session, even when the diff is large; fewer tasks mean less coordination. Split only for a real blocking dependency, a step on a different host or owner, or context the worker cannot hold. Diff or review size alone is never a split reason, and a worker does not ask to split for it.
 - One task is one user-visible outcome; its steps, hosts and surfaces are acceptance items, not tasks. A batch, plan or chain of changes on the same screen, module or file goes to one task and one session; a new fix or owner feedback for that surface steers its open task instead of starting a parallel writer. A repeated check (a probe per host, a periodic measure) is one recipe run, not one task per run.
 - A complex task lists ordered stages (analyse, change, verify) as acceptance items, each ending in a checkpoint the worker reports on the task. The PM steers at checkpoints. No stage becomes its own task.
 - A gap found in review is fixed inside the task, up to three review rounds; a task stays open until its outcome is proved rather than spawning follow-up tasks for its own acceptance ([review](review.md#review)).
 - A task whose outcome is a decision (research, design, proposal, "try method X") is an [experiment task](#experiment-tasks). A closed task never buries a decision.
 - Acceptance follows the [run policy](testing.md#run-policy-by-stage); it names evidence for changed behavior and its risks without adding unrelated snapshots or platform matrices.
+
+## Agreement round (fplan)
+
+Before work starts, the PM agrees with the owner on what to build and how, in rounds of numbered proposals instead of questions. The round is named fplan; interfaces show it as «Согласование». The Claude Code entry is [skills/fplan](../skills/fplan/SKILL.md).
+
+When:
+- A round runs for a task with a user-visible change or with more than one reasonable way to do it. An owner mark on the task forces a round; the owner words «без согласования» (no agreement) skip it. Routine work and a bug with an obvious fix get no round.
+- The round belongs to [intake](#task-intake): the draft stays held as an owner gate until the owner says implement, so the body is final before start. Without an answer the task waits; the card names the owner as releaser.
+- For a visual task the round comes before design; the design approval stays a separate question ([design workflow](../design/workflow.md)).
+
+What goes in:
+- Product, scope and visual choices, and technical choices that are expensive to undo. The worker takes other technical choices on its own recommendation and lists them in one line, "decided myself", so the owner sees what was left out.
+- Research code, documents and current state first; never ask what can be looked up.
+
+Format:
+- 4 to 10 numbered proposals per round, ordered by how much of the plan would change if the owner rejected them, most first. Later-stage choices wait for later rounds.
+- Each proposal is a statement of the recommended answer. Under it, collapsed where the host can fold text, is a "why" and the alternatives.
+- Every reason in the "why" carries a label: fact (with a link to file:line or the document), owner decision (with a link to where it was taken) or guess.
+- Each alternative has a letter (A, B, C) and a name by its meaning, with one plus and one minus ([decision questions](../caveman/rules/core.md#decision-questions)).
+- Where the host cannot fold text, write the statement and one or two short lines of "why" and alternatives under it. Never put raw HTML in a reply.
+- The first round ends with the table of replies below.
+
+Replies, in Russian or English:
+
+| Reply | Meaning |
+| --- | --- |
+| `принять` / `accept` | All proposals accepted. |
+| `принять кроме 5` / `accept except 5` | 1 to 4 accepted; 5 and later not read. |
+| `3b` | 1 and 2 accepted; 3 replaced by alternative B; later ones not read. |
+| `7 нет` / `7 no` | 7 rejected; later ones not read. |
+| `реализуй` / `implement` | All open proposals accepted; leave the round and start the work. |
+
+- Free text is allowed; the agent infers intent.
+- Each next round starts with one line, «понял так» (my reading of your decisions), and the count of open proposals. Open proposals are repeated. After a rejection the agent assumes later proposals were not read and may rewrite or renumber them.
+- A proposal stays open until accepted; then it is a decision.
+
+After implement:
+- The accepted proposals go into the task body as acceptance items, with a link to the round, before the task starts.
+- Review checks the result against them ([review](review.md#review)).
 
 ## Experiment tasks
 
