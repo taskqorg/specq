@@ -29,6 +29,8 @@ Each iteration reports the changed decision, its canonical location, evidence an
 
 ## Process every correction
 
+Keep [personal owner inputs](owner-preferences.md), agent interpretations/proposals and adopted rules distinct. Record the owner's wording before interpreting it, including uncertainty and questions. A preference informs design review but is not silently promoted to a universal rule; an agent suggestion is not attributed to the owner. Link an adopted interpretation to its input, scope and explicit decision. Read the profile before proposing new design work, and report disagreements rather than quietly dropping it.
+
 1. Identify the mismatch: behavior, information hierarchy, visual rule, implementation defect or missing evidence.
 2. Route it to the shared rule, product specification, implementation or evidence. Update both shared and product sources only when both decisions change.
 3. Preserve unaffected approvals. Once an option is chosen, explore variants within it; stop showing discarded branches unless the owner reopens the decision.
@@ -43,6 +45,14 @@ Not every bug becomes policy: a violated rule needs a fix; repeated ambiguity ma
 - A set holds no variants that differ only by size, color or theme.
 - Every shown image renders for every board reader, private repositories included: upload it with `--image`, or link the commit-pinned `https://github.com/<owner>/<repo>/raw/<sha>/<path>`. `raw.githubusercontent.com`, `/blob/` and branch links show broken images on a private repository.
 - Select visual checks for the changed layout or interaction boundary; do not sweep every theme, font, width and state or repeat one interaction per cell. Capture a failure or a distinct owner decision; passing checks need no screenshot. Each additional cell needs a distinct affected risk.
+
+## Component reference format
+
+Use structured Markdown under [documentation rules](../caveman/rules/documentation.md); apply [single-source compaction](../engineering/contracts.md) without losing conditions. Each component has one current reference; indexes and consumers link it. Historical reports are evidence, not active specifications.
+
+Keep the reference to: purpose, status, specimen, behavior, exceptions and verification links. Link shared rules instead of repeating them. Omit empty sections and merge statements that express one requirement.
+
+Use a runnable specimen for interaction and a screenshot from that exact revision for visual orientation. Neither replaces the other: pixels show appearance; the specimen exposes hover, focus, transitions and recovery. Record only states that change a decision. Shared tokens and components own styling; screenshots must not become a second hand-maintained implementation. Keep proposals and owner-approved references distinct.
 
 ## Handoff and acceptance
 
