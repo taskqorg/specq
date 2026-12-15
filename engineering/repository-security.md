@@ -22,4 +22,5 @@ A security review is a normal task, run after a new repository or host and at le
 
 1. Run `engineering/scripts/repo-security-check.sh <org>` and read each line as present, absent or unknown ([unknown is never healthy](verification.md#unknown-is-never-healthy)).
 2. Fix every absent item of the security baseline and this page in the same task; record an accepted exception in the consumer contract with its owner and reason.
-3. Report what changed with read-back evidence ([verification](verification.md)).
+3. For a product with user roles, compare what each role can actually do in the code (routes, actions, data reads) with what the role is meant to do, and fix or record every difference. Do this at least once a quarter and at the product's first public release.
+4. Report what changed with read-back evidence ([verification](verification.md)).
