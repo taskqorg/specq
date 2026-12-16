@@ -12,6 +12,7 @@ Reusable engineering rules. Projects link to the applicable rule and define thei
 - [Rule delivery](rule-delivery.md): attempt context, injected core and agent integration.
 - [Use cases](use-cases.md): scenario structure, overlap and requirement coverage.
 - [Verification](verification.md): evidence boundaries, unknown health and scoped remediation.
+- [Live verification](live-verification.md): live checks on the dev environment through the agent login, whoami first, and the evidence a check records.
 - [Behavioral models](behavioral-models.md): state-driven systems and optional formal checks.
 - [Testing](testing.md): test decisions, risk coverage, run selection, time budgets and disagreements.
 - [Data and storage](data.md): store, durability, atomic files, bounds and crash checks.
