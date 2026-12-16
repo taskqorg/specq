@@ -1,7 +1,14 @@
 # Design rules
 
 Owner page for shared design: look and feel of UI, tray, dashboard and notification surfaces.
-Pages here hold specq rules only. Projects link them and keep their own dimensions, assets, palettes and exceptions in their own contracts; they do not copy rule text.
+Accepted rule pages below hold specq rules. Personal inputs and proposals are separately marked and do not acquire rule authority by being stored here. Projects link shared rules and keep their own dimensions, assets, palettes and exceptions in their own contracts; they do not copy rule text.
+
+## Owner inputs and proposals
+
+- **[Owner design preferences](owner-preferences.md): personal wishes and questions, preserved verbatim for review. Not universal design truths.**
+- [Operator design-system proposal](proposals/operator-system.md): agent interpretations, reference roles, open choices and the proposed component work. Not adopted rules.
+
+## Accepted shared rules
 
 - [Product design workflow](workflow.md): start here for shared/project specifications, iterative design, operator preferences and acceptance.
 - [App UI checklist](app-ui.md): sourced navigation, header, target, density, state and focus checks; consumer-specific values stay local.
