@@ -31,7 +31,7 @@ Good enough: the main thing works on a real case, there is no shown harm, and kn
 
 ### Repair
 
-A repair simplifies. If it needs a new mechanism, first remove something, narrow the task or leave that case as it was. If the repair brings new harm, cut that part out.
+A repair simplifies. If it needs a new mechanism, first remove something, narrow the task without dropping what the owner asked for, or leave that case as it was. If the repair brings new harm, cut that part out.
 
 ### Real case
 
@@ -40,7 +40,7 @@ A repair simplifies. If it needs a new mechanism, first remove something, narrow
 
 ### Rules on who starts, stops or receives work
 
-A large new rule of this kind first runs beside the old one and only records what it would do; the old one decides. When the differences are understood, a separate small change switches the new rule on and removes the old one.
+A large new rule of this kind first runs beside the old one and only records what it would do; the old one decides. When the differences are understood, a separate small change switches the new rule on and removes the old one. This is a trial on one rule, not yet a proven gain.
 
 ### Merge in groups
 
