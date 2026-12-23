@@ -4,16 +4,47 @@ How a reviewer judges a frozen result, and how work learns from friction. [Agent
 
 ## Review
 
-- Report task fit and implementation quality separately: missing, incorrect or unrequested behavior versus standards violations and maintenance risks. Neither substitutes for the other.
-- Distinguish binding violations from judgement calls. A code smell alone is not a rejection; follow the project's acceptance rules. Tool-enforced rules need no duplicate manual checklist.
-- Read the owner's original text that the task quotes or links, not only the spec. Reject a change that narrows it, in the spec, the code or a simplification marker ([keep the owner's request](spec-first.md#keep-the-owners-request)). A spec change made for an owner request without that quote or link is a task-fit gap.
-- Check the result against the acceptance items taken from an [agreement round](task-planning.md#agreement-round-fplan). A departure from an accepted proposal is a blocking task-fit gap.
-- Reject an unapproved change to decided behavior or its protection ([decided rules](agent-workflow.md#decided-rules)). For duplicate-check removal, review the named retained detection; do not require another copy of the check.
-- An experiment task without a verdict, recommendation and proposed next tasks is a task-fit gap ([experiment tasks](task-planning.md#experiment-tasks)).
-- A change that copies a decision listed in the project's [decision registry](task-planning.md#consolidation-tasks), instead of calling its owner, is a blocking finding that cites the registry entry. A copy of an unlisted decision is a non-blocking remark. Older copies the change does not add are not findings.
-- Diff size alone is never a finding; review does not ask to split a coherent outcome ([prepare the task](task-planning.md#prepare-the-task)).
-- Report every gap in one pass over the whole result. A later round checks only the requested fixes and their direct effects; a new finding on unchanged lines is a separate task or note, not a rejection.
-- Two axes do not require two agents. Keep safety, compatibility and architectural constraints available to the implementer; load detailed review guidance when needed.
+Good enough: the main thing works on a real case, there is no shown harm, and known gaps are named. Then we stop.
+
+### One full search, then a closing check
+
+- The first review looks at the whole change and reports every gap in one pass. For each defect it names the broken rule and the entry points, states and inputs it knows that break it.
+- Every later review is a closing check: is each blocking finding closed, and did the repair bring in new harm. Nobody searches the change again. Serious harm noticed by chance still blocks.
+- A merge or rebase of the base branch that leaves the change's own patch the same needs no new review; the checks still run.
+- Repeated failed reviews are a signal to look at the cause, never a limit or a stop.
+
+### What blocks
+
+- A finding blocks only when it shows harm: lost work or data, access for the wrong party, lost money, a stop of the service, a false call to the owner, or the main goal of the task not reached.
+- The reviewer shows which harm it is, what happens today, the ordinary step or stored record that triggers it, and the proof: a run or the exact line. For access and irreversible loss a rare case is enough.
+- For each new condition on stored or reported data, the reviewer names the line that writes the value. A change that waits for a state nobody writes does not reach its goal. For a value from outside the repository, a recorded reply is the proof; without one the condition is reported as not verified.
+- The main goal includes the owner's original text that the task quotes or links, and the accepted items of an [agreement round](task-planning.md#agreement-round-fplan). Narrowing that text ([keep the owner's request](spec-first.md#keep-the-owners-request)), departing from an accepted item, or a spec change for an owner request without the quote or link blocks.
+- An unapproved change to decided behavior or its protection blocks ([decided rules](agent-workflow.md#decided-rules)). For duplicate-check removal, review the named retained detection; do not require another copy of the check.
+- An experiment task without a verdict, recommendation and proposed next tasks has not reached its goal ([experiment tasks](task-planning.md#experiment-tasks)).
+
+### Remarks
+
+- Everything else is a remark: one line in the pull request, with no push and no task of its own.
+- A new copy of a decision listed in the project's [decision registry](task-planning.md#consolidation-tasks) is a remark that cites the entry. Older copies are not findings.
+- Diff size is never a finding; review does not ask to split a coherent outcome ([prepare the task](task-planning.md#prepare-the-task)). Tool-enforced rules need no manual checklist.
+- Report task fit and implementation quality separately; neither substitutes for the other. Two axes do not require two agents.
+
+### Repair
+
+A repair simplifies. If it needs a new mechanism, first remove something, narrow the task or leave that case as it was. If the repair brings new harm, cut that part out.
+
+### Real case
+
+- Before the merge, try a new condition on real stored records. If its harm could not be undone, try the change on a copy first.
+- After installation, take one real case to its end ([live verification](live-verification.md)). If a case cannot be produced, report "not proven live".
+
+### Rules on who starts, stops or receives work
+
+A large new rule of this kind first runs beside the old one and only records what it would do; the old one decides. When the differences are understood, a separate small change switches the new rule on and removes the old one.
+
+### Merge in groups
+
+Put ready small changes together, check build, generated code and tests once, and release once. Deletion of data, migrations and access changes go alone. If the common check fails, take out the culprit and let the rest go on.
 
 ## Learn from friction
 
