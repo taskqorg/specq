@@ -40,7 +40,7 @@ Every wait has an automatic exit.
 - No free-text wait: a worker that cannot finish files the blocker as a task and links it with `Depends on`; the task resumes when the blocker closes. Parking a task with `later` stays an owner or PM decision.
 - A broken check, script or workflow in the task's own repository is not an external blocker: fix it in the same PR when small, otherwise file it as a task and depend on it.
 - A task with no movement for 2 hours (held draft, ask, later, waiting on a closed dependency, doing without a heartbeat) is shown as stuck and notified. Stuck detection observes and never gates.
-- Technical choices are the worker's own: take the recommended option. An ask is only for a product, scope or visual choice. Review rejects only against the task's acceptance and never adds new proof demands.
+- Technical choices are the worker's own: take the recommended option. An ask is only for a product, scope or visual choice. Review rejects only [what blocks](review.md#what-blocks).
 
 ## Runtime preference
 
