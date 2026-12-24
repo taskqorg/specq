@@ -16,7 +16,7 @@ Keep SPECQ-P1 to SPECQ-P16 stable when adding later feedback. Only the owner cha
 
 ## SPECQ-P3 — Visual navigation anchors
 
-**Question and preference:** Sections and menus carry icons, so that people form visual anchors and navigate easily. Does Apple have principles for this?
+**Question and preference:** Sections and menus carry icons (Unicode was suggested), so that people form visual anchors and navigate easily. Does Apple have principles for this?
 
 ## SPECQ-P4 — Everyday operator components
 
@@ -24,7 +24,7 @@ Keep SPECQ-P1 to SPECQ-P16 stable when adding later feedback. Only the owner cha
 
 ## SPECQ-P5 — Reference system, with room to disagree
 
-**References, preference and uncertainty:** Agree on a set of references. Suggested: the [Bama Mac app video](https://www.youtube.com/watch?v=gN6wl-OX8-Q) and the [Apple Design skill](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md). Apple is trusted for its interfaces but designs for casual users, while these products are for professionals. The references may not be the best ones.
+**References, preference and uncertainty:** Agree on a set of references. Suggested: the [Bama Mac app video](https://www.youtube.com/watch?v=gN6wl-OX8-Q) and the [Apple Design skill](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md). The references may not be the best ones. Apple is trusted for its interfaces, but its design seems aimed at casual users, while these products are for professionals. The owner may be wrong about this, and his taste does not fully match Apple's.
 
 ## SPECQ-P6 — Fast, stable live information
 
@@ -70,7 +70,7 @@ This concerns a navigation Back action, not the numeric direction indicator reje
 
 ## SPECQ-P16 — Distinguishable action-area surface
 
-**Feedback on specimen 09:** A dropdown menu without any background does not look right.
+**Feedback on specimen 09:** The dropdown menu has no background at all. That is acceptable in general but seems not quite right; a background would be better.
 
 This records a visual concern, not an exception to SPECQ-P14. The proposed background treatment belongs in the component reference.
 
