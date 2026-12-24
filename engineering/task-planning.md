@@ -58,7 +58,7 @@ An experiment task tests an idea and ends in a decision, whatever its type label
 
 - At filing, the body states the Hypothesis (the expected result and why), the Metric or decision rule (the observation that confirms or refutes it, fixed before the work) and the Budget (the most time, attempts or cost to spend).
 - When the owner's words lack a field, the PM fills it at the [intake](#task-intake) readback.
-- The Metric reads the product's single source of user-behaviour data. A product has exactly one such source: it sets no analytics cookies and agents can read it. A product without one gets it before its first experiment; the first public launch checks that it is connected.
+- When the Metric measures what a product's users do, it reads the product's single source of user-behaviour data. A product has exactly one such source: it sets no analytics cookies and agents can read it. A product without one gets it before its first experiment of this kind; the first public launch checks that it is connected.
 - Close carries a Verdict, `confirmed`, `refuted` or `inconclusive`, with its evidence against the decision rule, a Recommendation and the proposed next tasks. An empty list proposes no task.
 - An `inconclusive` verdict names the missing evidence and how to get it. A spent budget without a result is `inconclusive`, never a silent extension.
 - No verdict, no close: review returns a hand-in without one to the worker ([review](review.md#review)).
