@@ -2,11 +2,11 @@
 
 Status: agent-authored draft, not an adopted shared rule or an owner statement. It interprets [SPECQ-P4](../owner-preferences.md#specq-p4--everyday-operator-components); review it separately from the owner’s words. No consumer adoption is implied.
 
-Proposed behavior for everyday lists, tables, filters and forms. Apply [operator principles](../operator-ui.md), [time forms](../../caveman/rules/indicators.md#time), [live updates](../dashboards.md#continuous-updates) and [scroll/focus](../implementation-fidelity.md#f3-scroll-and-focus). Products supply data, vocabulary, tokens and authority. Reuse one implemented component per behavior; do not copy markup into each page.
+Proposed behavior for everyday lists, tables, filters and forms. Apply [operator principles](../operator-ui.md), [time forms](../../caveman/rules/indicators.md#time), [live updates](../dashboards.md#continuous-updates) and [scroll/focus](../implementation-fidelity.md#specq-f3-scroll-and-focus). Products supply data, vocabulary, tokens and authority. Reuse one implemented component per behavior; do not copy markup into each page.
 
-## Owner-required browsing direction (SPECQ-P11)
+## Browsing direction, proposed from SPECQ-P11
 
-Default to infinite scrolling with search and filters across collections and selection controls. Use visible pagination only when it cannot be avoided; document the concrete reason for an exception. Append results without moving existing content, keyboard focus or the reading anchor. Detail/Back retains query, loaded extent and reading position. A filter change starts a new result set; stale responses cannot append to it. Show loading, end, empty and retryable error states truthfully. Internal cursor-based fetching is compatible with this interface; it does not require visible page controls. The prototype demonstrates local batches, not production data scale.
+Proposed: default to infinite scrolling with search and filters across collections and selection controls. Use visible pagination only when it cannot be avoided; document the concrete reason for an exception. Append results without moving existing content, keyboard focus or the reading anchor. Detail/Back retains query, loaded extent and reading position. A filter change starts a new result set; stale responses cannot append to it. Show loading, end, empty and retryable error states truthfully. Internal cursor-based fetching is compatible with this interface; it does not require visible page controls. The prototype demonstrates local batches, not production data scale.
 
 ## SPECQ-C1 Lists
 
@@ -26,7 +26,7 @@ Bulk selection states its scope: visible rows, filtered results or named records
 
 Place search and common filters with the collection they affect. Show active scope and result coverage, each removable filter and a clear reset. Combine filters predictably; define AND/OR semantics when ambiguous. Keep input and selection stable while results refresh. Distinguish no matches from unavailable or still-loading data. A reset explains its scope and does not discard unrelated drafts.
 
-Preserve filters, sort and page across detail/return. Shareable collection state follows [stable URLs](../implementation-fidelity.md#f7-stable-view-urls). Advanced filters have a named secondary surface; do not make common filtering depend on a disclosure triangle or a pile of modals.
+Preserve filters, sort and page across detail/return. Shareable collection state follows [stable URLs](../implementation-fidelity.md#specq-f7-stable-view-urls). Advanced filters have a named secondary surface; do not make common filtering depend on a disclosure triangle or a pile of modals.
 
 ## SPECQ-C4 Forms
 

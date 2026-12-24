@@ -5,7 +5,7 @@ Accepted rule pages below hold specq rules. Personal inputs and proposals are se
 
 ## Owner inputs and proposals
 
-- **[Owner design preferences](owner-preferences.md): personal wishes and questions, preserved verbatim for review. Not universal design truths.**
+- **[Owner design preferences](owner-preferences.md): personal wishes and questions, kept for review. Not universal design truths.**
 - [Operator design-system proposal](proposals/operator-system.md): agent interpretations, reference roles, open choices and the proposed component work. Not adopted rules.
 
 ## Accepted shared rules
