@@ -24,7 +24,7 @@ Keep SPECQ-P1 to SPECQ-P16 stable when adding later feedback. Only the owner cha
 
 ## SPECQ-P5 — Reference system, with room to disagree
 
-**References, preference and uncertainty:** Agree on a set of references. Suggested: the [Bama Mac app video](https://www.youtube.com/watch?v=gN6wl-OX8-Q) and the [Apple Design skill](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md). The references may not be the best ones. Apple is trusted for its interfaces, but its design seems aimed at casual users, while these products are for professionals. The owner may be wrong about this, and his taste does not fully match Apple's.
+**References, preference and uncertainty:** Agree on a set of references. Suggested: the [Bama Mac app video](https://www.youtube.com/watch?v=gN6wl-OX8-Q) and the [Apple Design skill](https://github.com/emilkowalski/skills/blob/main/skills/apple-design/SKILL.md). The references may not be the best ones. Apple is trusted for its interfaces, but its design seems aimed at casual users, while these products are for professionals. This judgement may be wrong, and the owner's own taste does not fully match Apple's.
 
 ## SPECQ-P6 — Fast, stable live information
 
