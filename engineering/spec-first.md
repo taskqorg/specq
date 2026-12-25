@@ -12,7 +12,7 @@ A spec rewords an owner request without dropping anything the owner asked for.
 
 - A spec change made for an owner request quotes the owner's original text verbatim or links it, in the task, pull request or commit that makes the change. The contract itself stays free of history and attributions ([rule homes](principles.md#rule-homes)).
 - Dropping a case, path, condition or quality of the owner text narrows it. Narrowing is a decision change that only the owner approves, as a [decision question](../caveman/rules/core.md#decision-questions).
-- A user-visible requirement is an invariant over every path that produces that output: each entry point, mode, channel, fallback and error path, not one path such as the final answer. Acceptance enumerates those paths with the evidence for each; a path left out is an open gap, never assumed covered.
+- A user-visible requirement is an invariant over every path that produces that output: each entry point, mode, channel, fallback and error path, not one path such as the final answer. Acceptance names the ordinary paths with their evidence. A rare path that was not checked is named in the result, not built for; paths that touch access, money or loss of data are always covered.
 
 Example (invented): the owner asks for "readable help". A spec line "help lists every command" keeps the paths but drops readability, so it narrows the request.
 
