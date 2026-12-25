@@ -4,9 +4,9 @@ How a task is shaped, filed and dispatched before and around the work. [Agent wo
 
 ## Prepare the task
 
-- Agree on the smallest form before the work. A task starts with the owner's own words, then one line: "Smallest form: a procedure, a setting, an existing operation or code; about how large; what it leaves out." Choose the first of these four that does the job; code is last. What the owner asked for is never left out silently: tell the owner. Other wishes stand under "Ideas, not required".
-- The expected size is a signal, not a limit. When a change grows to several times that size, the worker says what made it grow and which part could go, and asks.
-- A task is done when what it replaces is removed.
+- Agree on the smallest form before the work. A task starts with the owner's own words, then one line: "Smallest form: a procedure, a setting, an existing operation or code; about how large; what it leaves out." Choose the first of these four that does the job; code is last. What the owner asked for is left out only with the owner's yes ([keep the owner's request](spec-first.md#keep-the-owners-request)). Other wishes stand under "Ideas, not required".
+- The expected size is a signal, not a limit. When a change grows to several times that size, the worker tells the PM what made it grow and which part could go, and goes on.
+- A task is done only when what it replaces is also removed.
 - For a substantial behavior change, walk the relevant [scenarios](use-cases.md) to uncover decisions missing from the request. Investigate facts in code and current state; bring only unresolved choices that change behavior, authority, cost or risk to the owner, as [decision questions](../caveman/rules/core.md#decision-questions).
 - Bring material choices to the owner as an [agreement round](#agreement-round-fplan); ask dependent choices in a later round, after their prerequisites are settled. Reuse accepted answers. Resolve material choices before dependent implementation; routine changes need no interview or extra approval round.
 - One worker delivers one coherent outcome, across the required layers, in one task and one session, even when the diff is large; fewer tasks mean less coordination. Split only for a real blocking dependency, a step on a different host or owner, or context the worker cannot hold. A diff that is too large calls for a smaller form, not for a split.

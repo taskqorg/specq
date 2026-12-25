@@ -32,7 +32,7 @@ Good enough: the main thing works on a real case, there is no shown harm, and kn
 
 ### Repair
 
-A repair simplifies. A rare case adds no code: remove the part that causes it, or report the case as not checked. Only access, money and lost data justify new code for a rare case. If a repair needs a new mechanism, first remove something, or narrow the task without dropping what the owner asked for. If the repair brings new harm, cut that part out.
+A repair simplifies. A rare case adds no code unless the owner asked for it: remove the part that causes it, or report it as a known gap, or as not checked. Otherwise only access, money and lost data justify new code for a rare case. If a repair needs a new mechanism, first remove something, or narrow the task without dropping what the owner asked for. If the repair brings new harm, cut that part out.
 
 ### Real case
 
