@@ -18,7 +18,7 @@ How a task is shaped, filed and dispatched before and around the work. [Agent wo
 
 ## Agreement round (fplan)
 
-Before work starts, the PM agrees with the owner on what to build and how, in rounds of numbered proposals instead of questions. The round is named fplan; interfaces show it as «Согласование». The Claude Code entry is [skills/fplan](../skills/fplan/SKILL.md).
+Before work starts, the PM agrees with the owner on what to build and how, in rounds of numbered proposals instead of questions. The round is named fplan; interfaces show it as «Согласование». Use the same rule in standalone agents and embedded PM or bot profiles. The entry is [skills/fplan](../skills/fplan/SKILL.md).
 
 When:
 - A round runs for a task with a user-visible change or with more than one reasonable way to do it. An owner mark on the task forces a round; the owner words «без согласования» (no agreement) skip it. Routine work and a bug with an obvious fix get no round.
@@ -51,9 +51,33 @@ Replies, in Russian or English:
 - Each next round starts with one line, «понял так» (my reading of your decisions), and the count of open proposals. Open proposals are repeated. After a rejection the agent assumes later proposals were not read and may rewrite or renumber them.
 - A proposal stays open until accepted; then it is a decision.
 
-After implement:
-- The accepted proposals go into the task body as acceptance items, with a link to the round, before the task starts.
-- Review checks the result against them ([review](review.md#review)).
+### Approved revision
+
+- `accept` records decisions and keeps dispatch held. On `implement`, save the final approved revision in a durable record the next session can read. Save the original round and owner decision reference, the intended outcome, and each accepted choice with a stable item ID independent of its display number, observable check, verifier and next action. Include the acceptance items and the revision link in each task before dispatch. Where there is no task system, put the same link and items in the work handoff and use a durable project file or artifact.
+- Use the same revision and dispatch references when the same owner decision is replayed. Check existing work before dispatching again. For an owner-approved amendment, retain the previous revision, link both revisions, mark replaced or withdrawn items explicitly, and keep stable IDs for continuing items. Retain prior observations and invalidate only evidence affected by the amendment or no longer applicable to the candidate.
+- Link agreements and work in both directions by revision and item ID. An item may span several tasks and one task may serve several items or agreements. Keep cancelled and replaced work in the mapping, link successors and assign any uncovered item an owner and next step. Cancelling a task does not supersede an approved item.
+
+### Verify the outcome
+
+- Read the approved revision and its lineage as the checklist. Account for every approved item across the relevant work, including items absent from the worker's report. Record its current result as **pending**, **implemented but unverified**, **verified**, **failed**, or **explicitly superseded**. Keep the verifier and role, observation, applicable revision or version and evidence link. For an unchecked or unmentioned item, keep its owner and next step visible. Use pending when implementation is unknown, and implemented but unverified when implementation is known and proof is missing or stale. A failed check keeps its observation and a next action. A superseded item links to the owner decision that supersedes it.
+- Record a separate end-to-end result against the original intended outcome on the integrated candidate or release. An independent reviewer with the required access performs this check. Record the reviewer, version, observation and evidence, or the gap, responsible person or role and next action. A merge, installation, closed task, silence or manual checkbox alone proves neither an item nor the integrated outcome. Follow [evidence](verification.md) and [review](review.md#review).
+
+### Tracker summary
+
+- Default to a conditional summary (`auto`) on hosts with a tracker. Reuse the existing issue when it matches project and scope. Publish in `auto` when an authorized tracker is already used for that work. In `always`, also create a scoped issue when one is needed and creation is authorized. In `off`, skip tracker writes. The project's policy takes precedence. The approval record and verification remain usable without a tracker or its credentials.
+- Assign one authorized writer. Link back to the source record and share only the decisions, item outcomes and next actions the destination may see. Keep sensitive material within its authorized project scope. Resolve the existing issue and dispatch references by agreement identity and scope before writing. Reuse them on retry and read back an uncertain write before repeating it.
+
+### Worked handoff
+
+Invented standalone example. The goal is to open a usable exported report offline. In a round of four proposals, `3b` accepts items EXPORT, OPEN and alternative B for TOTALS. The fourth proposal, HELP, stays open. The next round repeats HELP. The owner says `implement`. Save revision R1 with the decision reference and four accepted items before starting. A repeated `implement` links R1 and the same work. The work and evidence stay in the local record.
+
+A new session opens R1 and reads these results for candidate v2:
+
+- EXPORT is verified. The QA reviewer saved an export from the report page and linked the v2 output.
+- OPEN is pending. The worker omitted it and the QA reviewer will check whether the export opens offline.
+- TOTALS is implemented but unverified. The v1 totals evidence is stale for the changed v2 calculation. The QA reviewer will compare the v2 total to the report.
+- HELP is pending. The worker owns the agreed offline-help change and will hand over its check to QA.
+- The integrated result is pending. After the item checks, an independent reviewer with access to the candidate will export, disconnect, open the report and check the total and help in one run.
 
 ## Experiment tasks
 
